@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Deep Intelligence Multi-Agent Hub</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Segoe UI,Tahoma,Verdana,sans-serif}
+body{background:#0b1220;color:#f8fafc;padding:22px}
+.container{max-width:1280px;margin:auto}
+header{text-align:center;padding:14px 0 28px}
+header h1{font-size:2.25rem;color:#38bdf8} header p{color:#94a3b8;margin-top:8px}
+.grid{display:grid;grid-template-columns:360px 1fr;gap:18px}
+.card{background:#172235;border:1px solid #334155;border-radius:14px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.card h2{font-size:1.15rem;margin-bottom:15px;border-bottom:2px solid #38bdf8;padding-bottom:9px;display:flex;justify-content:space-between;align-items:center}
+label{display:block;color:#cbd5e1;font-size:.9rem;margin-bottom:7px}
+.form-group{margin-bottom:15px}
+input,select,button{width:100%;padding:12px;border-radius:9px;border:1px solid #475569;background:#0e1728;color:#fff;font-size:.95rem}
+button{background:#0284c7;border:0;font-weight:700;cursor:pointer;margin-top:5px}button:hover{background:#0369a1}
+.btn-small{padding:4px 8px;font-size:.72rem;background:#334155;border-radius:5px;width:auto}
+.results{min-height:320px}.loading{text-align:center;color:#38bdf8;font-weight:700;padding:14px;display:none}
+.item{background:#0e1728;border-radius:10px;padding:15px;margin-bottom:11px;border-left:4px solid #38bdf8}
+.item h3{font-size:1rem;color:#38bdf8;margin:6px 0}.item p{font-size:.88rem;color:#cbd5e1;line-height:1.45}
+.badge{display:inline-block;padding:4px 8px;border-radius:5px;font-size:.72rem;font-weight:800}
+.knowledge{background:#1e40af;color:#dbeafe}
+.research{background:#6d28d9;color:#ede9fe}
+.company{background:#c2410c;color:#ffedd5}
+.person{background:#b91c1c;color:#fef2f2}
+.memory{background:#047857;color:#ecfdf5}
+.agents{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:18px}
+.agentbox{background:#0e1728;border:1px solid #334155;border-radius:9px;padding:11px}
+.agentbox b{display:block;color:#e2e8f0;font-size:.8rem}
+.agentbox span{display:block;color:#64748b;font-size:.72rem;margin-top:5px}
+.agentbox.active{border-color:#38bdf8;box-shadow:0 0 0 1px #38bdf8 inset}
+.agentbox.done{border-color:#22c55e}
+.log{font-size:.78rem;color:#94a3b8;background:#0e1728;border-radius:9px;padding:10px;margin-bottom:15px;max-height:120px;overflow:auto}
+.log div{margin:4px 0}
+.summary{background:linear-gradient(135deg,#0e2a35,#10213a);border:1px solid #155e75;border-radius:10px;padding:15px;margin-bottom:14px}
+.summary h3{color:#67e8f9;margin-bottom:7px}.summary p{color:#dbeafe;line-height:1.5;font-size:.9rem}
+.history-list{margin-top:10px;max-height:150px;overflow-y:auto}
+.history-item{padding:8px;background:#0e1728;border-radius:6px;margin-bottom:5px;cursor:pointer;font-size:.8rem;display:flex;justify-content:space-between}
+.history-item:hover{border:1px solid #38bdf8}
+a{color:#38bdf8;text-decoration:none}a:hover{text-decoration:underline}
+.small{font-size:.74rem;color:#64748b;margin-top:8px;line-height:1.4}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.agents{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>🤖 Deep Multi-Agent Target Scanner</h1>
+<p>Universal Deep Dossier • Person, Company, Location & Subject Extraction</p>
+</header>
+
+<div class="agents" id="agentPanel">
+<div class="agentbox" id="a1"><b>🧭 Agent 1 — Orchestrator</b><span>Routing & Target Strategy</span></div>
+<div class="agentbox" id="a2"><b>📚 Agent 2 — Global Wiki</b><span>Entity Overview & History</span></div>
+<div class="agentbox" id="a3"><b>🔬 Agent 3 — Academic</b><span>Research & Technical Data</span></div>
+<div class="agentbox" id="a4"><b>🏢 Agent 4 — Company Intel</b><span>Business & Corporate Data</span></div>
+<div class="agentbox" id="a5"><b>👤 Agent 5 — Person/Biography</b><span>Person Profile & Records</span></div>
+</div>
+
+<div class="grid">
+<div class="card">
+<h2>Deep Target Extraction</h2>
+<div class="form-group">
+<label for="topic">Target (Person, Company, Location, Topic)</label>
+<input id="topic" value="Elon Musk" placeholder="e.g. Google, APJ Abdul Kalam, Tokyo, Quantum Physics...">
+</div>
+<div class="form-group">
+<label for="category">Target Type</label>
+<select id="category">
+<option value="all">🌐 Universal Auto-Scan (All Agents)</option>
+<option value="person">👤 Person / Biography Focus</option>
+<option value="company">🏢 Company / Organization Focus</option>
+<option value="research">🔬 Scientific / Academic Focus</option>
+</select>
+</div>
+<button onclick="runTracker()">🚀 Extract Deep Information</button>
+
+<p class="small">Deeply scans global structured databases, encyclopedias, corporate records, and academic archives.</p>
+
+<hr style="border-color:#334155;margin:18px 0">
+<h2>🧠 Memory Vault <button class="btn-small" onclick="clearMemory()">Clear</button></h2>
+<p class="small">Long-term Memory (Saved Target Contexts)</p>
+<div id="memoryList" class="history-list"></div>
+</div>
+
+<div class="card">
+<h2>Live Target Dossier</h2>
+<div id="loading" class="loading">🧠 Orchestrating Agents & Querying APIs...</div>
+<div id="log" class="log"><div>System initialized. Enter a target name to begin scan.</div></div>
+<div id="results" class="results"><p style="color:#64748b">Results will be rendered here...</p></div>
+</div>
+</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+function log(msg){$('log').innerHTML+=`<div>• ${escapeHtml(msg)}</div>`;$('log').scrollTop=$('log').scrollHeight}
+function agent(id,state){$(id).classList.remove('active','done');if(state)$(id).classList.add(state)}
+function escapeHtml(v){return String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#039;')}
+function fetchTimeout(url,ms=10000){return Promise.race([fetch(url),new Promise((_,r)=>setTimeout(()=>r(new Error('Request timed out')),ms))])}
+
+/* CONTEXT & MEMORY ENGINE */
+const MemoryManager = {
+  shortTermContext: [], // Preserves step sequence in current run
+  getHistory: () => JSON.parse(localStorage.getItem('agent_memory') || '[]'),
+  saveTarget: (topic, mode, count, summary) => {
+    const history = MemoryManager.getHistory();
+    const updated = [{ topic, mode, count, summary, timestamp: new Date().toLocaleTimeString() }, ...history.filter(h => h.topic.toLowerCase() !== topic.toLowerCase())].slice(0, 8);
+    localStorage.setItem('agent_memory', JSON.stringify(updated));
+    MemoryManager.renderMemory();
+  },
+  renderMemory: () => {
+    const history = MemoryManager.getHistory();
+    if(!history.length) { $('memoryList').innerHTML = '<p style="font-size:.75rem;color:#64748b">No saved context in memory.</p>'; return; }
+    $('memoryList').innerHTML = history.map(h => 
+      `<div class="history-item" onclick="loadMemory('${escapeHtml(h.topic)}')">
+        <span><b>${escapeHtml(h.topic)}</b> (${escapeHtml(h.mode)})</span>
+        <span style="color:#38bdf8">${h.count} items</span>
+       </div>`
+    ).join('');
+  }
+};
+
+function clearMemory(){ localStorage.removeItem('agent_memory'); MemoryManager.renderMemory(); }
+function loadMemory(topic){ $('topic').value = topic; runTracker(); }
+
+/* AGENTS */
+async function wikiAgent(topic){
+ const url=`https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(topic)}&gsrlimit=5&prop=extracts|info&exintro=1&explaintext=1&inprop=url&format=json&origin=*`;
+ const r=await fetchTimeout(url); if(!r.ok) return []; const d=await r.json();
+ return Object.values(d.query?.pages||{}).map(x=>({kind:'knowledge',badge:'GLOBAL WIKI',cls:'knowledge',title:x.title,source:'Wikipedia Overview',desc:x.extract||'No record detail.',url:x.fullurl}));
+}
+
+async function academicAgent(topic){
+ const url=`https://api.openalex.org/works?search=${encodeURIComponent(topic)}&per-page=4`;
+ const r=await fetchTimeout(url); if(!r.ok) return []; const d=await r.json();
+ return (d.results||[]).map(x=>({kind:'research',badge:'RESEARCH RECORD',cls:'research',title:x.title,source:'Academic Archives',desc:`Year: ${x.publication_year||'N/A'}. Authors: ${(x.authorships||[]).slice(0,2).map(a=>a.author?.display_name).join(', ')||'Unknown'}`,url:x.doi||x.primary_location?.landing_page_url||''}));
+}
+
+async function companyAgent(topic){
+ const url=`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(topic)}&language=en&format=json&origin=*`;
+ const r=await fetchTimeout(url); if(!r.ok) return []; const d=await r.json();
+ return (d.search||[]).slice(0,4).map(x=>({kind:'company',badge:'CORPORATE / ENTITY',cls:'company',title:x.label,source:'Wikidata Entity Index',desc:x.description||'Entity record retrieved from structured entity database.',url:x.concepturi}));
+}
+
+async function personAgent(topic){
+ const query=`${topic} biography overview career history`;
+ const url=`https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrlimit=3&prop=extracts|info&exintro=1&explaintext=1&inprop=url&format=json&origin=*`;
+ const r=await fetchTimeout(url); if(!r.ok) return []; const d=await r.json();
+ return Object.values(d.query?.pages||{}).map(x=>({kind:'person',badge:'PERSON PROFILE',cls:'person',title:x.title,source:'Biographical Index',desc:x.extract||'Detailed profile unavailable.',url:x.fullurl}));
+}
+
+/* ORCHESTRATION */
+async function runTracker(){
+ const topic=$('topic').value.trim(), mode=$('category').value;
+ if(!topic) return;
+ $('results').innerHTML=''; $('log').innerHTML=''; $('loading').style.display='block';
+ ['a1','a2','a3','a4','a5'].forEach(id=>agent(id,''));
+
+ MemoryManager.shortTermContext = [];
+ agent('a1','active');
+ log(`Orchestrator: Target acquired “${topic}”. Checking previous memory & routing.`);
+
+ const existingMemory = MemoryManager.getHistory().find(h => h.topic.toLowerCase() === topic.toLowerCase());
+ if(existingMemory) log(`Memory Manager: Recall found prior scan context for “${topic}”.`);
+
+ let activeJobs=[['a2',wikiAgent],['a3',academicAgent],['a4',companyAgent],['a5',personAgent]];
+ if(mode==='person') activeJobs=[['a5',personAgent],['a2',wikiAgent]];
+ else if(mode==='company') activeJobs=[['a4',companyAgent],['a2',wikiAgent]];
+ else if(mode==='research') activeJobs=[['a3',academicAgent],['a2',wikiAgent]];
+
+ agent('a1','done');
+ const outputs=[];
+
+ for(const [id,fn] of activeJobs){
+   agent(id,'active');
+   log(`Agent ${id.toUpperCase()}: Fetching target information...`);
+   try {
+     const data=await fn(topic);
+     outputs.push(...data);
+     MemoryManager.shortTermContext.push({ agent: id, found: data.length });
+     log(`Agent ${id.toUpperCase()}: Extracted ${data.length} records.`);
+     agent(id,'done');
+   } catch(e){
+     log(`Agent ${id.toUpperCase()}: Search skipped/timed out.`);
+     agent(id,'done');
+   }
+ }
+
+ render(outputs,topic,mode,existingMemory);
+ $('loading').style.display='none';
+}
+
+function render(items,topic,mode,memoryContext){
+ if(!items.length){ $('results').innerHTML='<p>No entity data found.</p>'; return; }
+
+ const summaryMsg = `Compiled ${items.length} deep intel records using synchronized multi-agent querying.`;
+ MemoryManager.saveTarget(topic, mode, items.length, summaryMsg);
+
+ let html=`<div class="summary">
+   <h3>🎯 Target Intelligence Report: ${escapeHtml(topic)}</h3>
+   <p>${escapeHtml(summaryMsg)}</p>
+   ${memoryContext ? `<p style="margin-top:6px;font-size:.78rem;color:#67e8f9">🧠 Memory Recall: Last scanned on ${escapeHtml(memoryContext.timestamp)} with ${memoryContext.count} results.</p>` : ''}
+ </div>`;
+
+ items.forEach(x=>{
+   html+=`<div class="item"><span class="badge ${x.cls}">${x.badge}</span><h3>${escapeHtml(x.title)}</h3><p style="font-size:.75rem;color:#94a3b8;margin-bottom:6px">Source: ${escapeHtml(x.source)}</p><p>${escapeHtml(x.desc)}</p>${x.url?`<p style="margin-top:8px"><a href="${escapeHtml(x.url)}" target="_blank">View Full Record ↗</a></p>`:''}</div>`;
+ });
+ $('results').innerHTML=html;
+}
+
+// Initial Memory Load
+MemoryManager.renderMemory();
+</script>
+</body>
+</html>
